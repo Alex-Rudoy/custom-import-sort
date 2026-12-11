@@ -17,6 +17,10 @@ export function activate(context: vscode.ExtensionContext) {
           }
 
           const sortedText = sortImports(text);
+          if (!sortedText) {
+            return;
+          }
+          
           if (text !== sortedText) {
             editor.edit((editBuilder) => {
               editBuilder.replace(
